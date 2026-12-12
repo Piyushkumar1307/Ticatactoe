@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#171229" />
+    <title>Noughts &amp; Crosses — Playful edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="moving-grid" aria-hidden="true"></div>
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+      <div class="sparkles" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <section id="setupScreen" class="screen setup-screen active" aria-labelledby="setupTitle">
+        <header class="brand">
+          <div class="brand-mark"><span>✦</span></div>
+          <span>tic tac <strong>twist</strong></span>
+        </header>
+
+        <div class="intro-copy">
+          <p class="eyebrow">TWO PLAYER GAME</p>
+          <h1 id="setupTitle">Ready for a<br /><em>tiny rivalry?</em></h1>
+          <p>Choose your names and lucky marks. May the cleverest player win.</p>
+        </div>
+
+        <form id="playerForm" class="players-form">
+          <article class="player-card coral-card">
+            <div class="player-card-top">
+              <span class="player-number">PLAYER 01</span>
+              <span class="mini-symbol" id="previewOne">✕</span>
+            </div>
+            <label for="playerOne">Your name</label>
+            <input id="playerOne" maxlength="16" autocomplete="off" value="Player One" />
+          </article>
+
+          <div class="versus"><span>VS</span></div>
+
+          <article class="player-card violet-card">
+            <div class="player-card-top">
+              <span class="player-number">PLAYER 02</span>
+              <span class="mini-symbol" id="previewTwo">○</span>
+            </div>
+            <label for="playerTwo">Your name</label>
+            <input id="playerTwo" maxlength="16" autocomplete="off" value="Player Two" />
+          </article>
+
+          <div class="symbol-picker" role="group" aria-labelledby="symbolTitle">
+            <div>
+              <span class="eyebrow" id="symbolTitle">PICK YOUR MARK</span>
+              <p>Player 1 gets the first move</p>
+            </div>
+            <div class="symbol-buttons">
+              <button class="symbol-choice selected" type="button" data-symbol="X" aria-label="Play as X">✕</button>
+              <button class="symbol-choice" type="button" data-symbol="O" aria-label="Play as O">○</button>
+            </div>
+          </div>
+
+          <button class="primary-button" type="submit">
+            <span>Let’s play!</span><span class="arrow">→</span>
+          </button>
+        </form>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen" aria-label="Tic tac toe game">
+        <header class="game-header">
+          <button id="backToSetup" class="icon-button" aria-label="Edit players">‹</button>
+          <div class="game-logo"><span>✦</span> tic tac <strong>twist</strong></div>
+          <button id="soundButton" class="icon-button sound-on" aria-label="Toggle sounds"><span>♬</span></button>
+        </header>
+
+        <section class="turn-panel" aria-live="polite">
+          <div id="turnAvatar" class="turn-avatar coral">✕</div>
+          <div>
+            <p id="turnLabel">PLAYER ONE'S TURN</p>
+            <h2 id="turnName">Player One, make your move</h2>
+          </div>
+          <div class="turn-dots"><i></i><i></i><i></i></div>
+        </section>
+
+        <section class="scoreboard" aria-label="Score board">
+          <div class="score-player coral-score">
+            <span id="scoreOneMark">✕</span>
+            <p id="scoreOneName">Player One</p>
+            <strong id="scoreOne">0</strong>
+          </div>
+          <div class="round-score"><span>ROUND</span><strong id="roundNumber">01</strong></div>
+          <div class="score-player violet-score">
+            <span id="scoreTwoMark">○</span>
+            <p id="scoreTwoName">Player Two</p>
+            <strong id="scoreTwo">0</strong>
+          </div>
+        </section>
+
+        <div id="board" class="board" role="grid" aria-label="Game board">
+          <button class="cell" role="gridcell" aria-label="Empty cell 1" data-cell="0"></button>
+          <button class="cell" role="gridcell" aria-label="Empty cell 2" data-cell="1"></button>
+          <button class="cell" role="gridcell" aria-label="Empty cell 3" data-cell="2"></button>
+          <button class="cell" role="gridcell" aria-label="Empty cell 4" data-cell="3"></button>
+          <button class="cell" role="gridcell" aria-label="Empty cell 5" data-cell="4"></button>
+          <button class="cell" role="gridcell" aria-label="Empty cell 6" data-cell="5"></button>
+          <button class="cell" role="gridcell" aria-label="Empty cell 7" data-cell="6"></button>
+          <button class="cell" role="gridcell" aria-label="Empty cell 8" data-cell="7"></button>
+          <button class="cell" role="gridcell" aria-label="Empty cell 9" data-cell="8"></button>
+          <div id="winLine" class="win-line" aria-hidden="true"></div>
+        </div>
+
+        <button id="resetRound" class="reset-button"><span>↻</span> Reset round</button>
+        <p class="tip"><span>✦</span> First to align three marks wins the round.</p>
+      </section>
+
+      <section id="resultScreen" class="screen result-screen" aria-live="assertive">
+        <canvas id="confettiCanvas"></canvas>
+        <div class="winner-stars star-one">✦</div><div class="winner-stars star-two">✦</div><div class="winner-stars star-three">✦</div>
+        <div class="trophy-wrap"><div class="trophy">♛</div></div>
+        <p id="resultKicker" class="eyebrow">THE CROWN GOES TO</p>
+        <div id="winnerNameWrap" class="winner-name-wrap">
+          <span class="name-crown">♛</span>
+          <h2 id="winnerName">Player One</h2>
+        </div>
+        <p id="winnerText" class="winner-text">wins this round!</p>
+        <div id="winnerMark" class="winner-mark coral">✕</div>
+        <div class="result-score"><span id="resultScoreOne">0</span><small>—</small><span id="resultScoreTwo">0</span></div>
+        <p class="score-label">TOTAL SCORE</p>
+        <div class="result-actions">
+          <button id="playAgain" class="primary-button"><span>Back to home</span><span class="arrow">⌂</span></button>
+        </div>
+      </section>
+    </main>
+    <audio id="gameMusic" preload="auto" loop src="game-music.mp3"></audio>
+    <audio id="winnerCheer" preload="auto" src="cheerssound.mp3"></audio>
+    <div id="rotatePrompt"><div>↻</div><p>This game is made for portrait.<br />Please rotate your device.</p></div>
+    <script src="script.js"></script>
+  </body>
+</html>
