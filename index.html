@@ -3,15 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#171229" />
-    <title>Noughts &amp; Crosses — Playful edition</title>
+    <meta name="theme-color" content="#fff9ec" />
+    <title>Amazon Pay Wonderfest — Tic Tac Toe</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="app-shell">
+      <div class="festival-scene" aria-hidden="true">
+        <div class="paper-cloud cloud-left"></div><div class="paper-cloud cloud-right"></div>
+        <div class="bunting"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bunting bunting-right"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="festival-balloon balloon-one"></div><div class="festival-balloon balloon-two"></div>
+        <div class="ferris-wheel"><b></b><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
       <div class="moving-grid" aria-hidden="true"></div>
       <div class="ambient ambient-one"></div>
       <div class="ambient ambient-two"></div>
@@ -20,21 +27,21 @@
       </div>
 
       <section id="setupScreen" class="screen setup-screen active" aria-labelledby="setupTitle">
-        <header class="brand">
-          <div class="brand-mark"><span>✦</span></div>
-          <span>tic tac <strong>twist</strong></span>
+        <header class="festival-brand">
+          <img src="amazon-pay.png" alt="IN Amazon Pay" width="18655" height="3000" />
+          <img src="wonderfest.png" alt="Wonderfest" width="1991" height="790" />
         </header>
 
         <div class="intro-copy">
-          <p class="eyebrow">TWO PLAYER GAME</p>
-          <h1 id="setupTitle">Ready for a<br /><em>tiny rivalry?</em></h1>
-          <p>Choose your names and lucky marks. May the cleverest player win.</p>
+          <p class="eyebrow">WONDERFEST GAME ZONE</p>
+          <h1 id="setupTitle">Ready for a<br /><em>festival face-off?</em></h1>
+          <p>Pick your team, choose your lucky mark, and bring the carnival cheer to every move.</p>
         </div>
 
         <form id="playerForm" class="players-form">
           <article class="player-card coral-card">
             <div class="player-card-top">
-              <span class="player-number">PLAYER 01</span>
+              <span class="player-number">TEAM 01</span>
               <span class="mini-symbol" id="previewOne">✕</span>
             </div>
             <label for="playerOne">Your name</label>
@@ -45,7 +52,7 @@
 
           <article class="player-card violet-card">
             <div class="player-card-top">
-              <span class="player-number">PLAYER 02</span>
+              <span class="player-number">TEAM 02</span>
               <span class="mini-symbol" id="previewTwo">○</span>
             </div>
             <label for="playerTwo">Your name</label>
@@ -72,7 +79,10 @@
       <section id="gameScreen" class="screen game-screen" aria-label="Tic tac toe game">
         <header class="game-header">
           <button id="backToSetup" class="icon-button" aria-label="Edit players">‹</button>
-          <div class="game-logo"><span>✦</span> tic tac <strong>twist</strong></div>
+          <div class="game-logo">
+            <img src="amazon-pay.png" alt="IN Amazon Pay" width="18655" height="3000" />
+            <img src="wonderfest.png" alt="Wonderfest" width="1991" height="790" />
+          </div>
           <button id="soundButton" class="icon-button sound-on" aria-label="Toggle sounds"><span>♬</span></button>
         </header>
 
@@ -113,14 +123,14 @@
         </div>
 
         <button id="resetRound" class="reset-button"><span>↻</span> Reset round</button>
-        <p class="tip"><span>✦</span> First to align three marks wins the round.</p>
+        <p class="tip"><span>✦</span> First to align three marks wins the carnival round.</p>
       </section>
 
       <section id="resultScreen" class="screen result-screen" aria-live="assertive">
         <canvas id="confettiCanvas"></canvas>
         <div class="winner-stars star-one">✦</div><div class="winner-stars star-two">✦</div><div class="winner-stars star-three">✦</div>
         <div class="trophy-wrap"><div class="trophy">♛</div></div>
-        <p id="resultKicker" class="eyebrow">THE CROWN GOES TO</p>
+        <p id="resultKicker" class="eyebrow">THE CARNIVAL CHEERS FOR</p>
         <div id="winnerNameWrap" class="winner-name-wrap">
           <span class="name-crown">♛</span>
           <h2 id="winnerName">Player One</h2>

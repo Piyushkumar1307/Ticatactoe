@@ -1,5 +1,7 @@
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
+const resultDurationMs = 5000;
+let roundTimer;
 
 const state = {
   players: ["Player One", "Player Two"],
@@ -103,7 +105,7 @@ function finishRound(winner, combo) {
     combo.forEach((index) => $(`.cell[data-cell="${index}"]`).classList.add("winner"));
     showWinLine(combo); state.scores[winner] += 1;
   } else playDrawSound();
-  setTimeout(() => showResult(winner), winner === null ? 550 : 1000);
+  roundTimer = setTimeout(() => showResult(winner), winner === null ? 550 : 1000);
 }
 
 function placeMark(event) {
@@ -129,7 +131,7 @@ function showResult(winner) {
     $("#winnerMark").textContent = "↔"; $("#winnerMark").className = "winner-mark violet";
   } else {
     resultScreen.classList.remove("draw");
-    $("#resultKicker").textContent = "THE CROWN GOES TO";
+    $("#resultKicker").textContent = "THE CARNIVAL CHEERS FOR";
     $("#winnerName").textContent = state.players[winner];
     $("#winnerText").textContent = "wins this round!";
     $("#winnerMark").textContent = showMark(state.marks[winner]);
@@ -137,6 +139,7 @@ function showResult(winner) {
     if (state.sound) { const cheer = $("#winnerCheer"); cheer.currentTime = 0; cheer.play().catch(() => {}); }
   }
   screen("#resultScreen"); burstConfetti();
+  roundTimer = setTimeout(returnHome, resultDurationMs);
 }
 
 function burstConfetti() {
@@ -165,8 +168,28 @@ $$(".symbol-choice").forEach((button) => button.addEventListener("click", () => 
   state.marks = button.dataset.symbol === "X" ? ["X", "O"] : ["O", "X"]; updateSetupPreviews(); tone(500, .08, "triangle", .035);
 }));
 $$(".cell").forEach((cell) => cell.addEventListener("click", placeMark));
-$("#resetRound").addEventListener("click", () => { clearBoard(); tone(360, .1, "triangle", .035); });
-function returnHome() { stopBackground(); stopCheer(); state.scores = [0, 0]; state.round = 1; clearBoard(); screen("#setupScreen"); }
+$("#resetRound").addEventListener("click", () => {
+  if (state.locked) return returnHome();
+  clearBoard();
+  tone(360, .1, "triangle", .035);
+});
+function returnHome() {
+  clearTimeout(roundTimer);
+  stopBackground();
+  stopCheer();
+  if (state.locked) {
+    $("#playerForm").reset();
+    state.players = [$("#playerOne").value, $("#playerTwo").value];
+    state.marks = ["X", "O"];
+    updateSetupPreviews();
+    $("#winnerName").textContent = "";
+    $("#resultScoreOne").textContent = $("#resultScoreTwo").textContent = "0";
+  }
+  state.scores = [0, 0];
+  state.round = 1;
+  clearBoard();
+  screen("#setupScreen");
+}
 $("#playAgain").addEventListener("click", returnHome);
 $("#backToSetup").addEventListener("click", returnHome);
 $("#soundButton").addEventListener("click", () => {
