@@ -56,7 +56,8 @@ h1 em { color: var(--coral-deep); font-style: normal; }
 .mini-symbol { font: 700 31px/25px "Outfit"; opacity: .95; }
 .player-card label { display: block; font-size: 11px; opacity: .78; margin-top: 6px; }
 .player-card input { width: 100%; border: 0; outline: 0; padding: 2px 0 0; background: transparent; color: white; font: 600 20px "Outfit"; letter-spacing: -.5px; }
-.player-card input::placeholder { color: rgba(255,255,255,.65); }
+.player-card input::placeholder { color: inherit; opacity: 1; }
+.player-card input:focus::placeholder { opacity: 0; }
 .versus { height: 0; display: grid; place-items: center; position: relative; z-index: 1; }
 .versus span { display: grid; place-items: center; width: 29px; height: 29px; background: var(--paper); color: var(--muted); font-size: 10px; font-weight: 700; border: 1px solid var(--line); border-radius: 50%; }
 

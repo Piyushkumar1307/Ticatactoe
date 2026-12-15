@@ -1,10 +1,12 @@
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
+const playerInputs = [$("#playerOne"), $("#playerTwo")];
+const defaultNames = playerInputs.map((input) => input.placeholder);
 const resultDurationMs = 5000;
 let roundTimer;
 
 const state = {
-  players: ["Player One", "Player Two"],
+  players: defaultNames,
   marks: ["X", "O"],
   current: 0,
   board: Array(9).fill(null),
@@ -26,7 +28,6 @@ const screen = (id) => {
 };
 
 function showMark(mark) { return mark === "X" ? "✕" : "○"; }
-function safeName(value, fallback) { return value.trim().replace(/\s+/g, " ").slice(0, 16) || fallback; }
 
 function tone(frequency, duration, type = "sine", volume = 0.05, delay = 0) {
   if (!state.sound) return;
@@ -158,9 +159,10 @@ function burstConfetti() {
 
 $("#playerForm").addEventListener("submit", (event) => {
   event.preventDefault();
-  state.players[0] = safeName($("#playerOne").value, "Player One");
-  state.players[1] = safeName($("#playerTwo").value, "Player Two");
-  $("#playerOne").value = state.players[0]; $("#playerTwo").value = state.players[1];
+  state.players = playerInputs.map((input) => {
+    input.value = input.value.trim().replace(/\s+/g, " ").slice(0, input.maxLength);
+    return input.value || input.placeholder;
+  });
   stopCheer(); state.scores = [0, 0]; state.round = 1; clearBoard(); screen("#gameScreen"); playBackground(); tone(530, .1, "triangle", .04);
 });
 
@@ -179,7 +181,7 @@ function returnHome() {
   stopCheer();
   if (state.locked) {
     $("#playerForm").reset();
-    state.players = [$("#playerOne").value, $("#playerTwo").value];
+    state.players = defaultNames;
     state.marks = ["X", "O"];
     updateSetupPreviews();
     $("#winnerName").textContent = "";
